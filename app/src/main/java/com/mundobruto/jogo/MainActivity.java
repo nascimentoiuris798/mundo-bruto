@@ -1,25 +1,15 @@
 package com.mundobruto.jogo;
 
-import android.app.Activity;
 import android.os.Bundle;
-import android.view.View;
-import android.webkit.WebView;
+import com.badlogic.gdx.backends.android.AndroidApplication;
+import com.badlogic.gdx.backends.android.AndroidApplicationConfiguration;
 
-public class MainActivity extends Activity {
+public class MainActivity extends AndroidApplication {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        WebView web = new WebView(this);
-        web.getSettings().setJavaScriptEnabled(true);
-        setContentView(web);
-        web.loadUrl("file:///android_asset/index.html");
-    }
-
-    @Override
-    public void onWindowFocusChanged(boolean focus) {
-        super.onWindowFocusChanged(focus);
-        if (focus) getWindow().getDecorView().setSystemUiVisibility(
-            View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-            | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
+        AndroidApplicationConfiguration config = new AndroidApplicationConfiguration();
+        config.useImmersiveMode = true;
+        initialize(new Jogo(), config);
     }
 }
