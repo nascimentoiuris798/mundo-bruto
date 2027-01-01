@@ -1,6 +1,7 @@
 plugins {
     id 'com.android.application'
 }
+configurations { natives }
 android {
     namespace 'com.mundobruto.jogo'
     compileSdk 34
@@ -8,7 +9,23 @@ android {
         applicationId 'com.mundobruto.jogo'
         minSdk 24
         targetSdk 34
-        versionCode 1
-        versionName '1.0'
+        versionCode 2
+        versionName '2.0'
+    }
+    sourceSets { main { jniLibs.srcDirs = ["$buildDir/natives"] } }
+}
+def gdx = '1.13.1'
+dependencies {
+    implementation "com.badlogicgames.gdx:gdx:$gdx"
+    implementation "com.badlogicgames.gdx:gdx-backend-android:$gdx"
+    ['arm64-v8a', 'armeabi-v7a', 'x86_64'].each { natives "com.badlogicgames.gdx:gdx-platform:$gdx:natives-$it" }
+}
+tasks.register('copiarNativos') {
+    doLast {
+        configurations.natives.files.each { jar ->
+            def abi = jar.name.substring(jar.name.indexOf('natives-') + 8, jar.name.lastIndexOf('.jar'))
+            copy { from zipTree(jar); into "$buildDir/natives/$abi"; include '*.so' }
+        }
     }
 }
+tasks.matching { it.name == 'preBuild' }.configureEach { dependsOn 'copiarNativos' }
