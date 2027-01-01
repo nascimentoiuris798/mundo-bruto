@@ -9,7 +9,7 @@ sourceSets {
     main {
         java {
             srcDirs = ['src', '../app/src/main/java']
-            include 'com/mundobruto/jogo/Jogo.java', 'com/mundobruto/jogo/JogoPC.java'
+            include '**/Jogo.java', '**/Mundo.java', '**/JogoPC.java'
         }
     }
 }
