@@ -1,4 +1,4 @@
-name: APK
+name: APK e EXE
 on:
   push:
     branches: [main]
@@ -24,3 +24,23 @@ jobs:
         run: |
           cp app/build/outputs/apk/debug/app-debug.apk mundo-bruto.apk
           gh release create "v${{ github.run_number }}" mundo-bruto.apk --title "Mundo Bruto v${{ github.run_number }}" --notes "Gerado automaticamente" --latest
+  windows:
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - run: gradle :desktop:jar
+      - name: Criar EXE
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          jpackage --type app-image --name MundoBruto --input desktop/build/libs --main-jar jogo.jar --dest saida
+          Compress-Archive -Path saida/MundoBruto -DestinationPath mundo-bruto-windows.zip
+          gh release upload "v${{ github.run_number }}" mundo-bruto-windows.zip
