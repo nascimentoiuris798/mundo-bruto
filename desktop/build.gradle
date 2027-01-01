@@ -1,0 +1,25 @@
+plugins { id 'java' }
+def gdx = '1.13.1'
+dependencies {
+    implementation "com.badlogicgames.gdx:gdx:$gdx"
+    implementation "com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdx"
+    implementation "com.badlogicgames.gdx:gdx-platform:$gdx:natives-desktop"
+}
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src', '../app/src/main/java']
+            include 'com/mundobruto/jogo/Jogo.java', 'com/mundobruto/jogo/JogoPC.java'
+        }
+    }
+}
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+jar {
+    archiveFileName = 'jogo.jar'
+    manifest { attributes 'Main-Class': 'com.mundobruto.jogo.JogoPC' }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from { configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) } }
+}
