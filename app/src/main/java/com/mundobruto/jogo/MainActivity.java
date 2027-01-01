@@ -10,6 +10,6 @@ public class MainActivity extends AndroidApplication {
         super.onCreate(state);
         AndroidApplicationConfiguration config = new AndroidApplicationConfiguration();
         config.useImmersiveMode = true;
-        initialize(new Jogo(), config);
+        initialize(new Mundo(), config);
     }
 }
