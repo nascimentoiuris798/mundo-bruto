@@ -5,4 +5,4 @@ dependencyResolutionManagement {
     repositories { google(); mavenCentral() }
 }
 rootProject.name = 'mundo-bruto'
-include ':app'
+include ':app', ':desktop'
